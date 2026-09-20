@@ -62,12 +62,22 @@ pipeline {
             }
         }
 
+        stage('Deploy') {
+            steps {
+                bat '''
+                docker compose pull
+                docker compose up -d --scale app=3
+                '''
+            }
+        }
+
         stage('Success') {
             steps {
                 echo '========================================='
                 echo ' Wanderlust Docker Image Uploaded!'
                 echo ' Image : %IMAGE_NAME%:%IMAGE_TAG%'
                 echo ' Docker Hub Push Successful!'
+                echo ' Deployed with 3 replicas behind Nginx!'
                 echo '========================================='
             }
         }

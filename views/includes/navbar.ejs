@@ -44,9 +44,10 @@
 
 
       <div class="navbar-nav ms-auto">
-        <form class="d-flex" role="search">
-      <input class="form-control me-2 search-inp" type="search" placeholder="Search Destinations" />
-      <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+        <form class="d-flex" role="search" action="/listings" method="GET">
+      <input class="form-control me-2 search-inp" type="search"name ="q" placeholder="Search Destinations" />
+      <button class="btn search-btn" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>Search</button>
     </form>
       </div>
 
@@ -54,10 +55,10 @@
       <div class="navbar-nav ms-auto">
         <a class="nav-link" href="/listings/new">Airbnb your home</a>
 
-        <% if(!currUser){%>
+        <% if(typeof currUser === "undefined" || !currUser){%>
         <a class="nav-link"  href="/signup"><b>Sign up</b></a>
         <a class="nav-link" href="/login"><b>Log in</b></a>
-        <%}%> <% if(currUser){%>
+        <%}%> <% if(typeof currUser !== "undefined" && currUser){%>
         <a class="nav-link" href="/logout"><b>Logout</b></a>
         <%}%>
       </div>

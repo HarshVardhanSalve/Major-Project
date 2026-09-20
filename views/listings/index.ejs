@@ -1,145 +1,354 @@
 <% layout("/layouts/boilerplate")%>
-      <style>
-        #filters{
-          display: flex;
-          flex-wrap: wrap;
-         
-         align-items: center;
 
-        }
+<style>
 
-        .filter{
-          text-align: center;
-          margin-right: 2rem;
-          margin-top: 2rem;
-          opacity: 0.7;
-          
-        }
-
-        .filter:hover{
-          opacity: 1;
-          cursor: pointer;
-        }
-
-        .filter p{
-          font-size: 0.8rem;
-        }
-
-        .tax-info{
-          display: none;
-        }
-
-        .tax-toggle{
-          border: 1px solid black;
-          border-radius: 1rem;
-          height: 3.25rem;
-          padding: 1rem;
-          margin-left: 2rem;
-          display: flex;
-          align-items: center;
-        }
-      </style>
-
-     <div id="filters">
-      <div class="filter">
-        <div><i class="fa-solid fa-fire"></i></div>
-        <p>Trending</p>
-      </div>
-
-      <div class="filter">
-        <div><i class="fa-solid fa-bed"></i></div>
-        <p>Rooms</p>
-      </div>
-
-      <div class="filter">
-        <div><i class="fa-solid fa-city"></i></div>
-        <p>Iconic Cities</p>
-      </div>
-
-      <div class="filter">
-        <div><i class="fa-solid fa-mountain"></i></div>
-        <p>Mountains</p>
-      </div>
-
-      <div class="filter">
-        <div><i class="fa-solid fa-chess-rook"></i></div>
-        <p>Castles</p>
-      </div>
-
-      <div class="filter">
-        <div><i class="fa-solid fa-snowflake"></i></div>
-        <p>Arctic Pools</p>
-      </div>
+  #filters{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
 
-       <div class="filter">
-        <div><i class="fa-solid fa-campground"></i></div>
-        <p>Camping</p>
-        </div>
-
-         <div class="filter">
-        <div><i class="fa-solid fa-cow"></i></div>
-        <p>Farms</p>
-        </div>
-
-         <div class="filter">
-        <div><i class="fa-solid fa-igloo"></i></div>
-        <p>Domes</p>
-        </div> 
-
-        
+  .filter{
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    opacity: 0.7;
+  }
 
 
-      <div class="tax-toggle">
-
-        <div class="form-check-reverse form-switch ">
-  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-  <label class="form-check-label" for="switchCheckDefault">Display Total After Taxes</label>
-</div>
-
-      </div>
-      
-
-      
-
-     </div>
+  .filter:hover{
+    opacity: 1;
+    cursor: pointer;
+  }
 
 
+  .filter p{
+    font-size: 0.8rem;
+  }
 
-    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
-      <% for(let listing of allListings){ %>
-        <a href="/listings/<%= listing._id %>" class="listing-link">
-<div class="card col listing-card">
-  <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"style="height: 20rem">
 
-  <div class="card-img-overlay"></div>
+  .tax-info{
+    display: none;
+  }
 
-  <div class="card-body">
-    <p class="card-text">
-       <b> <%=listing.title%></b>
-        <br>
-        &#8377; <%= listing.price.toLocaleString("en-IN")  %>/night
-        <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
-        </p>
-      </div>
+
+  .tax-toggle{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3.25rem;
+    padding: 1rem;
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+  }
+
+
+  /* ========================= */
+  /* PAGINATION */
+  /* ========================= */
+
+  .pagination-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    gap: 10px;
+  }
+
+
+  .pagination-btn{
+    text-decoration: none;
+    border: 1px solid #fe424d;
+    color: #fe424d;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+  }
+
+
+  .pagination-btn:hover{
+    background-color: #fe424d;
+    color: white;
+  }
+
+
+  .pagination-current{
+    background-color: #fe424d;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+  }
+
+</style>
+
+
+<!-- ========================= -->
+<!-- FILTERS -->
+<!-- ========================= -->
+
+<div id="filters">
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-fire"></i>
     </div>
-  </a>
- <%}%>
+    <p>Trending</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-bed"></i>
+    </div>
+    <p>Rooms</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-city"></i>
+    </div>
+    <p>Iconic Cities</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-mountain"></i>
+    </div>
+    <p>Mountains</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-chess-rook"></i>
+    </div>
+    <p>Castles</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-snowflake"></i>
+    </div>
+    <p>Arctic Pools</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-campground"></i>
+    </div>
+    <p>Camping</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-cow"></i>
+    </div>
+    <p>Farms</p>
+  </div>
+
+
+  <div class="filter">
+    <div>
+      <i class="fa-solid fa-igloo"></i>
+    </div>
+    <p>Domes</p>
+  </div>
+
+
+  <!-- TAX SWITCH -->
+
+  <div class="tax-toggle">
+
+    <div class="form-check-reverse form-switch">
+
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      >
+
+      <label
+        class="form-check-label"
+        for="switchCheckDefault"
+      >
+        Display Total After Taxes
+      </label>
+
+    </div>
+
+  </div>
+
 </div>
+
+
+<!-- ========================= -->
+<!-- LISTINGS -->
+<!-- ========================= -->
+
+<div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+
+  <% for(let listing of allListings){ %>
+
+    <a
+      href="/listings/<%= listing._id %>"
+      class="listing-link"
+    >
+
+      <div class="card col listing-card">
+
+        <img
+          src="<%= listing.image.url %>"
+          class="card-img-top"
+          alt="listing_image"
+          style="height: 20rem"
+        >
+
+
+        <div class="card-img-overlay"></div>
+
+
+        <div class="card-body">
+
+          <p class="card-text">
+
+            <b>
+              <%= listing.title %>
+            </b>
+
+            <br>
+
+            &#8377;
+
+            <%= listing.price.toLocaleString("en-IN") %>
+
+            /night
+
+            <i class="tax-info">
+              &nbsp; &nbsp; +18% GST
+            </i>
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  <% } %>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- PAGINATION -->
+<!-- ========================= -->
+
+<% if(totalPages > 1){ %>
+
+  <div class="pagination-container">
+
+    <!-- PREVIOUS -->
+
+    <% if(page > 1){ %>
+
+      <a
+        class="pagination-btn"
+        href="/listings?page=<%= page - 1 %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"
+      >
+        ← Previous
+      </a>
+
+    <% } %>
+
+
+    <!-- PAGE NUMBERS -->
+
+    <% for(let i = 1; i <= totalPages; i++){ %>
+
+      <% if(i === page){ %>
+
+        <span class="pagination-current">
+          <%= i %>
+        </span>
+
+      <% } else { %>
+
+        <a
+          class="pagination-btn"
+          href="/listings?page=<%= i %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"
+        >
+          <%= i %>
+        </a>
+
+      <% } %>
+
+    <% } %>
+
+
+    <!-- NEXT -->
+
+    <% if(page < totalPages){ %>
+
+      <a
+        class="pagination-btn"
+        href="/listings?page=<%= page + 1 %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"
+      >
+        Next →
+      </a>
+
+    <% } %>
+
+  </div>
+
+<% } %>
+
+
+<!-- ========================= -->
+<!-- TAX JAVASCRIPT -->
+<!-- ========================= -->
 
 <script>
-  let taxSwitch = document.getElementById("switchCheckDefault");
-  
 
-  taxSwitch.addEventListener("click",()=>{
-    let taxInfo = document.getElementsByClassName("tax-info");
-    for(info of taxInfo){
-      if(info.style.display != "inline"){
-        info.style.display = "inline";
-      }else{
-         info.style.display = "none";
+  let taxSwitch =
+    document.getElementById(
+      "switchCheckDefault"
+    );
+
+
+  taxSwitch.addEventListener(
+    "click",
+    () => {
+
+      let taxInfo =
+        document.getElementsByClassName(
+          "tax-info"
+        );
+
+
+      for(let info of taxInfo){
+
+        if(info.style.display !== "inline"){
+
+          info.style.display = "inline";
+
+        }else{
+
+          info.style.display = "none";
+
+        }
+
       }
+
     }
-    
-  });
+  );
+
 </script>

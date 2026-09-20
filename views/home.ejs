@@ -1,0 +1,256 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+
+    .hero-section {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
+        center/cover no-repeat;
+
+        border-radius: 1rem;
+        margin: 2rem 0;
+    }
+
+    .hero-content {
+        color: white;
+        max-width: 700px;
+        padding: 2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-btn {
+        background-color: #fe424d;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        text-decoration: none;
+        display: inline-block;
+        margin: 0.4rem;
+    }
+
+    .hero-btn:hover {
+        background-color: #e63843;
+        color: white;
+    }
+
+    .secondary-btn {
+        background-color: white;
+        color: #222;
+    }
+
+    .secondary-btn:hover {
+        background-color: #f5f5f5;
+        color: #222;
+    }
+
+    .features {
+        text-align: center;
+        margin: 4rem 0;
+    }
+
+    .feature-card {
+        padding: 2rem;
+    }
+
+    .feature-card i {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #fe424d;
+    }
+
+    .feature-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: #666;
+    }
+
+
+
+    .heroo-section {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("https://images.unsplash.com/photo-1542650742-d3150fb66298?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+        center/cover no-repeat;
+
+        border-radius: 1rem;
+        margin: 2rem 0;
+    }
+
+    .heroo-content {
+        color: white;
+        max-width: 700px;
+        padding: 2rem;
+    }
+
+    .heroo-content h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .heroo-content p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .heroo-btn {
+        background-color: #fe424d;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        text-decoration: none;
+        display: inline-block;
+        margin: 0.4rem;
+    }
+
+    .heroo-btn:hover {
+        background-color: #e63843;
+        color: white;
+    }
+
+</style>
+
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <h1>Find Your Perfect Stay</h1>
+
+            <p>
+                Discover unique places to stay, explore amazing destinations,
+                and create unforgettable memories.
+            </p>
+
+            <a href="/listings" class="hero-btn">
+                <i class="fa-solid fa-compass"></i>
+                Explore Listings
+            </a>
+
+            <a href="/listings/new" class="hero-btn secondary-btn">
+                <i class="fa-solid fa-house"></i>
+                List Your Home
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2>Why Choose Us?</h2>
+
+        <div class="row">
+
+            <div class="col-md-4 feature-card">
+
+                <i class="fa-solid fa-house"></i>
+
+                <h3>Unique Stays</h3>
+
+                <p>
+                    Find comfortable and unique properties
+                    for your next trip.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-4 feature-card">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <h3>Explore Destinations</h3>
+
+                <p>
+                    Discover beautiful destinations and
+                    find stays in great locations.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-4 feature-card">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <h3>Easy & Secure</h3>
+
+                <p>
+                    Simple authentication, reviews and
+                    secure listing management.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+      <!-- INFO SECTION -->
+
+    <section class="heroo-section">
+
+        <div class="hero-content">
+
+            <h1>Explore Your Perfect Stay</h1>
+
+            <p>
+                <h1>WanderLust</h1>
+            </p>
+
+            <a href="/signup" class="heroo-btn">
+                <i class="fa-solid fa-compass"></i>
+                Sign Up Now
+            </a>
+
+            <a href="/login" class="heroo-btn secondary-btn">
+                <i class="fa-solid fa-house"></i>
+                Log In
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
