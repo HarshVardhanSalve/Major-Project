@@ -35,12 +35,19 @@ const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
 const dbUrl = process.env.ATLASDB_URL;
+const sessionSecret = process.env.SECRET;
+
+if (!dbUrl) {
+  throw new Error("ATLASDB_URL is required");
+}
+
+if (!sessionSecret) {
+  throw new Error("SECRET is required");
+}
 
 // ======================
 // MongoDB Connection
 // ======================
-
-console.log("ATLASDB_URL =", dbUrl);
 
 async function main() {
   try {
@@ -52,10 +59,9 @@ async function main() {
   } catch (err) {
     console.error("❌ MongoDB Connection Error:");
     console.error(err);
+    process.exit(1);
   }
 }
-
-main();
 
 // ======================
 // Express Setup
@@ -71,6 +77,10 @@ app.engine("ejs", ejsMate);
 
 app.use(express.static(path.join(__dirname, "/public")));
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 // ======================
 // Session Store
 // ======================
@@ -78,7 +88,7 @@ app.use(express.static(path.join(__dirname, "/public")));
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
-    secret: process.env.SECRET,
+    secret: sessionSecret,
   },
   touchAfter: 24 * 3600,
 });
@@ -90,7 +100,7 @@ store.on("error", (err) => {
 
 const sessionOptions = {
   store,
-  secret: process.env.SECRET,
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: true,
   cookie: {
@@ -194,6 +204,11 @@ app.use((err, req, res, next) => {
 // Server
 // ======================
 
-app.listen(8083, () => {
-  console.log("🚀 Server is listening on port 8083");
-});
+async function startServer() {
+  await main();
+  app.listen(8083, () => {
+    console.log("🚀 Server is listening on port 8083");
+  });
+}
+
+startServer();

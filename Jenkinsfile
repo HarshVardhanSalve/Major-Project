@@ -27,6 +27,7 @@ pipeline {
                 bat 'node --version'
                 bat 'npm --version'
                 bat 'node --check app.js'
+                bat 'docker compose config'
             }
         }
 
@@ -65,8 +66,22 @@ pipeline {
         stage('Deploy') {
             steps {
                 bat '''
+                if not defined ATLASDB_URL (
+                    echo ATLASDB_URL is missing. Configure it in Jenkins.
+                    exit /b 1
+                )
+                if not defined SECRET (
+                    echo SECRET is missing. Configure it in Jenkins.
+                    exit /b 1
+                )
+
                 docker compose pull
-                docker compose up -d --scale app=3
+                if errorlevel 1 exit /b 1
+
+                docker compose up -d --build --force-recreate --scale app=3
+                if errorlevel 1 exit /b 1
+
+                docker compose ps
                 '''
             }
         }

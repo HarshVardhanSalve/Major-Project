@@ -2,14 +2,24 @@ services:
   app:
     build: .
     image: harshvardhansalve/wanderlust:latest
-    env_file: .env
     environment:
+      - ATLASDB_URL
+      - SECRET
+      - CLOUD_NAME
+      - CLOUD_API_KEY
+      - CLOUD_API_SECRET
+      - MAP_TOKEN
       - REDIS_URL=redis://redis:6379
     expose:
       - "8083"
     depends_on:
       - redis
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8083/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:alpine
