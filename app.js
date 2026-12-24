@@ -206,8 +206,11 @@ app.use((err, req, res, next) => {
 
 async function startServer() {
   await main();
-  app.listen(8083, () => {
-    console.log("🚀 Server is listening on port 8083");
+
+  const PORT = process.env.PORT || 8083;
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`🚀 Server is listening on port ${PORT}`);
   });
 }
 
