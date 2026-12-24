@@ -27,7 +27,6 @@ pipeline {
                 bat 'node --version'
                 bat 'npm --version'
                 bat 'node --check app.js'
-                bat 'docker compose config'
             }
         }
 
@@ -65,24 +64,27 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                bat '''
-                if not defined ATLASDB_URL (
-                    echo ATLASDB_URL is missing. Configure it in Jenkins.
-                    exit /b 1
-                )
-                if not defined SECRET (
-                    echo SECRET is missing. Configure it in Jenkins.
-                    exit /b 1
-                )
+                withCredentials([
+                    string(credentialsId: 'atlasdb-url', variable: 'ATLASDB_URL'),
+                    string(credentialsId: 'session-secret', variable: 'SECRET'),
+                    string(credentialsId: 'cloud-name', variable: 'CLOUD_NAME'),
+                    string(credentialsId: 'cloud-api-key', variable: 'CLOUD_API_KEY'),
+                    string(credentialsId: 'cloud-api-secret', variable: 'CLOUD_API_SECRET'),
+                    string(credentialsId: 'map-token', variable: 'MAP_TOKEN')
+                ]) {
+                    bat '''
+                    docker compose config --quiet
+                    if errorlevel 1 exit /b 1
 
-                docker compose pull
-                if errorlevel 1 exit /b 1
+                    docker compose pull
+                    if errorlevel 1 exit /b 1
 
-                docker compose up -d --build --force-recreate --scale app=3
-                if errorlevel 1 exit /b 1
+                    docker compose up -d --build --force-recreate --scale app=3
+                    if errorlevel 1 exit /b 1
 
-                docker compose ps
-                '''
+                    docker compose ps
+                    '''
+                }
             }
         }
 
